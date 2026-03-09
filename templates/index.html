@@ -1,0 +1,755 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LoanIQ — AI Loan Approval Predictor</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Outfit:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./static/style.css" />
+  </head>
+  <body>
+    <div class="bg-canvas"><span></span><span></span><span></span></div>
+
+    <!-- ══ NAV ══ -->
+    <nav>
+      <div class="nav-logo" onclick="showPage('home')">
+        <span class="logo-dot"></span>LoanIQ
+      </div>
+      <div class="nav-links">
+        <button
+          class="nav-link active"
+          onclick="showPage('home')"
+          id="nav-home"
+        >
+          Home
+        </button>
+        <button
+          class="nav-link"
+          onclick="showPage('predictor')"
+          id="nav-predictor"
+        >
+          Predictor
+        </button>
+        <button class="nav-link" onclick="showPage('guide')" id="nav-guide">
+          How to Use
+        </button>
+        <button class="nav-link" onclick="showPage('contact')" id="nav-contact">
+          Contact
+        </button>
+      </div>
+      <button class="nav-cta" onclick="showPage('predictor')">Try Now →</button>
+    </nav>
+
+    <!-- ══════════════════════════════════════
+     PAGE 1 — HOME
+══════════════════════════════════════ -->
+    <div class="page active" id="page-home">
+      <section class="hero">
+        <div class="hero-badge">
+          <span class="logo-dot" style="width: 6px; height: 6px"></span
+          >AI-Powered · Instant Results
+        </div>
+        <h1>
+          Know Your <span class="grad">Loan Approval</span><br />Before You
+          Apply
+        </h1>
+        <p>
+          Our machine learning model analyses 11 key financial parameters to
+          predict whether your loan application will be approved — in seconds.
+        </p>
+        <div class="hero-btns">
+          <button class="btn-primary" onclick="showPage('predictor')">
+            ⚡ Check My Eligibility
+          </button>
+          <button class="btn-outline" onclick="showPage('guide')">
+            How it Works
+          </button>
+        </div>
+      </section>
+
+      <div class="stats-strip">
+        <div class="stat">
+          <div class="stat-num">97.4%</div>
+          <div class="stat-lbl">Model Accuracy</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">11</div>
+          <div class="stat-lbl">Parameters Analysed</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">&lt;1s</div>
+          <div class="stat-lbl">Prediction Time</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">Free</div>
+          <div class="stat-lbl">Always & Forever</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-head">
+          <h2>Why Use LoanIQ?</h2>
+          <p>
+            Save time and embarrassment. Understand your chances before
+            approaching a lender.
+          </p>
+        </div>
+        <div class="feat-grid">
+          <div class="feat-card">
+            <div class="feat-icon g">🧠</div>
+            <h3>ML-Powered Engine</h3>
+            <p>
+              Trained on real-world loan datasets using gradient boosting
+              algorithms to reflect actual bank decision patterns.
+            </p>
+          </div>
+          <div class="feat-card">
+            <div class="feat-icon b">🔒</div>
+            <h3>Private & Secure</h3>
+            <p>
+              Your data is never stored. All predictions happen on-device in
+              your session and are discarded immediately.
+            </p>
+          </div>
+          <div class="feat-card">
+            <div class="feat-icon a">📊</div>
+            <h3>Transparent Factors</h3>
+            <p>
+              See exactly which parameters matter most — credit score, income,
+              debt ratio — so you can improve before applying.
+            </p>
+          </div>
+          <div class="feat-card">
+            <div class="feat-icon g">⚡</div>
+            <h3>Instant Feedback</h3>
+            <p>
+              No waiting. Enter your details and receive a prediction with a
+              confidence score in under one second.
+            </p>
+          </div>
+          <div class="feat-card">
+            <div class="feat-icon b">📱</div>
+            <h3>Mobile Friendly</h3>
+            <p>
+              Fully responsive design works seamlessly on phones, tablets, and
+              desktops without any app download.
+            </p>
+          </div>
+          <div class="feat-card">
+            <div class="feat-icon a">🎯</div>
+            <h3>Actionable Insights</h3>
+            <p>
+              When rejected, the model tells you which factors are dragging your
+              score down and how to fix them.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-banner" style="max-width: 1100px; margin: 0 auto 80px">
+        <h2>Ready to Find Out?</h2>
+        <p>
+          It takes less than 2 minutes to fill in your details. No account
+          needed, no hidden fees.
+        </p>
+        <button
+          class="btn-primary"
+          style="margin: 0 auto"
+          onclick="showPage('predictor')"
+        >
+          Start My Prediction →
+        </button>
+      </div>
+
+      <footer>
+        ⬡ LoanIQ — Machine Learning Project &nbsp;·&nbsp; Built with
+        Scikit-learn &amp; Python
+      </footer>
+    </div>
+
+    <!-- ══════════════════════════════════════
+     PAGE 2 — PREDICTOR
+══════════════════════════════════════ -->
+    <div class="page" id="page-predictor">
+      <div class="predictor-wrap">
+        <div class="predictor-head">
+          <h2>Loan Approval Predictor</h2>
+          <p>
+            Fill in your financial details accurately. All fields marked
+            <span style="color: var(--green)">*</span> are required.
+          </p>
+        </div>
+
+        <div class="form-card">
+          <div class="section-tag">Personal Information</div>
+          <form id="loanForm" action="/predict" method="post" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label>Age <span>*</span></label>
+                <input
+                  type="number"
+                  name="person_age"
+                  placeholder="e.g. 28"
+                  min="18"
+                  max="100"
+                  required
+                />
+              </div>
+
+              <div class="field">
+                <label>Annual Income (₹) <span>*</span></label>
+                <input
+                  type="number"
+                  name="person_income"
+                  placeholder="e.g. 600000"
+                  min="0"
+                  required
+                />
+              </div>
+
+              <div class="field">
+                <label>Employment Experience (yrs) <span>*</span></label>
+                <input
+                  type="number"
+                  name="person_emp_exp"
+                  placeholder="e.g. 5"
+                  min="0"
+                  max="60"
+                  required
+                />
+              </div>
+
+              <div class="field">
+                <label>Home Ownership <span>*</span></label>
+                <select name="person_home_ownership" required>
+                  <option value="" disabled selected>Select type</option>
+                  <option value="0">Mortgage</option>
+                  <option value="1">Own</option>
+                  <option value="2">Rent</option>
+                  <option value="3">Other</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="divider"></div>
+            <div class="section-tag">Loan Details</div>
+            <div class="form-grid">
+              <div class="field">
+                <label>Loan Amount (₹) <span>*</span></label>
+                <input
+                  type="number"
+                  name="loan_amnt"
+                  placeholder="e.g. 250000"
+                  min="1000"
+                  required
+                />
+              </div>
+
+              <div class="field">
+                <label>Loan Intent <span>*</span></label>
+                <select name="loan_intent" required>
+                  <option value="" disabled selected>Select intent</option>
+                  <option value="1">Education</option>
+                  <option value="2">Medical</option>
+                  <option value="3">Personal</option>
+                  <option value="4">Business</option>
+                  <option value="5">Home Improvement</option>
+                  <option value="6">Debt Consolidation</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label>Interest Rate (%) <span>*</span></label>
+                <input
+                  type="number"
+                  step="0.01"
+                  name="loan_int_rate"
+                  placeholder="e.g. 12.50"
+                  min="0"
+                  max="100"
+                  required
+                />
+              </div>
+
+              <div class="field">
+                <label>Loan % of Income <span>*</span></label>
+                <input
+                  type="number"
+                  step="0.01"
+                  name="loan_percent_income"
+                  placeholder="e.g. 0.42"
+                  min="0"
+                  max="1"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="divider"></div>
+            <div class="section-tag">Credit Profile</div>
+            <div class="form-grid">
+              <div class="field">
+                <label>Credit Score <span>*</span></label>
+                <input
+                  type="number"
+                  name="credit_score"
+                  placeholder="e.g. 720"
+                  min="300"
+                  max="900"
+                  required
+                />
+              </div>
+
+              <div class="field">
+                <label>Credit History Length (yrs) <span>*</span></label>
+                <input
+                  type="number"
+                  step="0.1"
+                  name="cb_person_cred_hist_length"
+                  placeholder="e.g. 7.5"
+                  min="0"
+                  required
+                />
+              </div>
+
+              <div class="field span2">
+                <label>Previous Loan Defaults <span>*</span></label>
+                <div class="radio-group">
+                  <input
+                    class="radio-opt"
+                    type="radio"
+                    name="previous_loan_defaults_on_file"
+                    id="def-no"
+                    value="0"
+                    checked
+                  />
+                  <label class="radio-lbl" for="def-no">✓ No Defaults</label>
+                  <input
+                    class="radio-opt"
+                    type="radio"
+                    name="previous_loan_defaults_on_file"
+                    id="def-yes"
+                    value="1"
+                  />
+                  <label class="radio-lbl" for="def-yes">✗ Has Defaults</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="divider"></div>
+            <button type="submit" class="btn-submit" id="loanSubmit">
+              <div class="spinner"></div>
+              <span class="btn-txt">⚡ PREDICT LOAN STATUS</span>
+            </button>
+          </form>
+
+          <!-- Result -->
+          <div class="result-box" id="loanResult">
+            <div class="result-status" id="resStatus"></div>
+            <div class="result-msg" id="resMsg"></div>
+            <div class="result-pills" id="resPills"></div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        ⬡ LoanIQ — Machine Learning Project &nbsp;·&nbsp; Built with
+        Scikit-learn &amp; Python
+      </footer>
+    </div>
+
+    <!-- ══════════════════════════════════════
+     PAGE 3 — HOW TO USE
+══════════════════════════════════════ -->
+    <div class="page" id="page-guide">
+      <div class="guide-wrap">
+        <div class="guide-head">
+          <h2>How to Use LoanIQ</h2>
+          <p>
+            A step-by-step guide to getting the most accurate loan prediction
+            from our ML model.
+          </p>
+        </div>
+
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div>
+              <h3>Gather Your Financial Documents</h3>
+              <p>
+                Before you start, keep your latest salary slip, bank statement,
+                and credit card statement handy. You'll need your exact income,
+                credit score, and outstanding loan details for an accurate
+                prediction.
+              </p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div>
+              <h3>Fill in Personal Information</h3>
+              <p>
+                Enter your age, annual income, years of employment, and your
+                home ownership status. These parameters help the model assess
+                your financial stability and repayment capacity.
+              </p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div>
+              <h3>Enter Loan Details</h3>
+              <p>
+                Specify the loan amount you wish to borrow, the intended
+                purpose, the expected interest rate, and what percentage of your
+                income the EMI will represent. A lower loan-to-income ratio
+                improves approval odds.
+              </p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">4</div>
+            <div>
+              <h3>Provide Your Credit Profile</h3>
+              <p>
+                Enter your CIBIL / credit score (300–900), how many years of
+                credit history you have, and whether you have any previous loan
+                defaults. Credit score is the single most influential factor in
+                approval decisions.
+              </p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">5</div>
+            <div>
+              <h3>Submit &amp; Read Your Result</h3>
+              <p>
+                Click "Predict Loan Status". You'll get an instant Approved /
+                Rejected verdict along with the key factors that influenced the
+                decision. Use this to improve your profile before approaching a
+                real lender.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Field Reference -->
+        <div class="section-head" style="text-align: left; margin-bottom: 20px">
+          <h2 style="font-size: 26px">Field Reference Guide</h2>
+        </div>
+        <div class="ref-card" style="margin-bottom: 48px">
+          <table>
+            <thead>
+              <tr>
+                <th>Field</th>
+                <th>What to Enter</th>
+                <th>Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Age</td>
+                <td>Your current age in years</td>
+                <td>28</td>
+              </tr>
+              <tr>
+                <td>Annual Income</td>
+                <td>Total yearly income in ₹ (before tax)</td>
+                <td>₹6,00,000</td>
+              </tr>
+              <tr>
+                <td>Employment Experience</td>
+                <td>Total years in current / past jobs</td>
+                <td>5 years</td>
+              </tr>
+              <tr>
+                <td>Home Ownership</td>
+                <td>Mortgage, Own, Rent, or Other</td>
+                <td>Rent</td>
+              </tr>
+              <tr>
+                <td>Loan Amount</td>
+                <td>How much you want to borrow (₹)</td>
+                <td>₹2,50,000</td>
+              </tr>
+              <tr>
+                <td>Loan Intent</td>
+                <td>Purpose of the loan</td>
+                <td>Education</td>
+              </tr>
+              <tr>
+                <td>Interest Rate</td>
+                <td>Expected annual interest rate (%)</td>
+                <td>12.5%</td>
+              </tr>
+              <tr>
+                <td>Loan % of Income</td>
+                <td>EMI ÷ monthly income (decimal)</td>
+                <td>0.42</td>
+              </tr>
+              <tr>
+                <td>Credit Score</td>
+                <td>Your CIBIL score (300–900)</td>
+                <td>720</td>
+              </tr>
+              <tr>
+                <td>Credit History Length</td>
+                <td>Years since your first credit account</td>
+                <td>7.5 years</td>
+              </tr>
+              <tr>
+                <td>Previous Defaults</td>
+                <td>Have you defaulted on any past loan?</td>
+                <td>No</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Tips -->
+        <div class="section-head" style="text-align: left; margin-bottom: 20px">
+          <h2 style="font-size: 26px">Tips to Improve Approval Odds</h2>
+        </div>
+        <div class="tips-grid">
+          <div class="tip-card">
+            <div class="tip-icon">💳</div>
+            <h4>Boost Your Credit Score</h4>
+            <p>
+              Pay bills on time, reduce credit card utilisation below 30%, and
+              avoid multiple loan applications simultaneously.
+            </p>
+          </div>
+          <div class="tip-card">
+            <div class="tip-icon">📉</div>
+            <h4>Lower Your Debt Ratio</h4>
+            <p>
+              Keep your loan EMI below 40% of your monthly income. Consider a
+              smaller loan or longer tenure to reduce EMI.
+            </p>
+          </div>
+          <div class="tip-card">
+            <div class="tip-icon">📅</div>
+            <h4>Build Employment History</h4>
+            <p>
+              Stable employment of 2+ years in the same sector significantly
+              improves lender confidence in your repayment ability.
+            </p>
+          </div>
+          <div class="tip-card">
+            <div class="tip-icon">🏠</div>
+            <h4>Own or Mortgage &gt; Rent</h4>
+            <p>
+              Property ownership signals financial stability. If renting,
+              providing a guarantor can partially offset this factor.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        ⬡ LoanIQ — Machine Learning Project &nbsp;·&nbsp; Built with
+        Scikit-learn &amp; Python
+      </footer>
+    </div>
+
+    <!-- ══════════════════════════════════════
+     PAGE 4 — CONTACT
+══════════════════════════════════════ -->
+    <div class="page" id="page-contact">
+      <div class="contact-wrap">
+        <div class="contact-head">
+          <h2>Get in Touch</h2>
+          <p>
+            Have questions about the model, a feature request, or want to
+            collaborate? We'd love to hear from you.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <!-- Info -->
+          <div class="contact-info">
+            <div class="info-card">
+              <div class="info-icon g">📧</div>
+              <div>
+                <h4>Email Us</h4>
+                <p>
+                  contact@loaniq.ai<br /><span
+                    style="font-size: 12px; color: var(--muted)"
+                    >We reply within 24 hours</span
+                  >
+                </p>
+              </div>
+            </div>
+            <div class="info-card">
+              <div class="info-icon b">🐙</div>
+              <div>
+                <h4>GitHub</h4>
+                <p>
+                  github.com/loaniq<br /><span
+                    style="font-size: 12px; color: var(--muted)"
+                    >Open source model & code</span
+                  >
+                </p>
+              </div>
+            </div>
+            <div class="info-card">
+              <div class="info-icon a">💼</div>
+              <div>
+                <h4>LinkedIn</h4>
+                <p>
+                  linkedin.com/in/loaniq<br /><span
+                    style="font-size: 12px; color: var(--muted)"
+                    >For collaborations</span
+                  >
+                </p>
+              </div>
+            </div>
+
+            <!-- FAQ mini -->
+            <div
+              style="
+                background: var(--card);
+                border: 1px solid var(--border);
+                border-radius: 14px;
+                padding: 22px;
+                backdrop-filter: blur(12px);
+              "
+            >
+              <div
+                style="
+                  font-family: var(--syne);
+                  font-size: 14px;
+                  font-weight: 700;
+                  margin-bottom: 14px;
+                  color: var(--blue);
+                "
+              >
+                // QUICK FAQ
+              </div>
+              <div
+                style="
+                  font-size: 13px;
+                  color: var(--muted);
+                  display: flex;
+                  flex-direction: column;
+                  gap: 12px;
+                  line-height: 1.6;
+                "
+              >
+                <div>
+                  <strong style="color: var(--text)">Is my data stored?</strong
+                  ><br />No. All predictions are stateless — nothing is saved.
+                </div>
+                <div>
+                  <strong style="color: var(--text)">How accurate is it?</strong
+                  ><br />The model achieves ~97% accuracy on the test set.
+                </div>
+                <div>
+                  <strong style="color: var(--text)">Can I use the API?</strong
+                  ><br />Yes — reach out for API access details.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact Form -->
+          <div class="contact-form-card">
+            <h3>Send a Message</h3>
+            <div class="cform-grid" id="contactForm">
+              <div
+                class="form-grid"
+                style="grid-template-columns: 1fr 1fr; gap: 14px"
+              >
+                <div class="field">
+                  <label>First Name</label>
+                  <input type="text" id="cfName" placeholder="Rahul" />
+                </div>
+                <div class="field">
+                  <label>Last Name</label>
+                  <input type="text" id="cfLname" placeholder="Sharma" />
+                </div>
+              </div>
+              <div class="field">
+                <label>Email Address</label>
+                <input
+                  type="email"
+                  id="cfEmail"
+                  placeholder="rahul@email.com"
+                />
+              </div>
+              <div class="field">
+                <label>Phone (optional)</label>
+                <input type="tel" id="cfPhone" placeholder="+91 9876543210" />
+              </div>
+              <div class="field">
+                <label>Subject</label>
+                <div class="subject-pills">
+                  <button
+                    type="button"
+                    class="spill sel"
+                    onclick="selSubject(this)"
+                  >
+                    Bug Report
+                  </button>
+                  <button
+                    type="button"
+                    class="spill"
+                    onclick="selSubject(this)"
+                  >
+                    Feature Request
+                  </button>
+                  <button
+                    type="button"
+                    class="spill"
+                    onclick="selSubject(this)"
+                  >
+                    Collaboration
+                  </button>
+                  <button
+                    type="button"
+                    class="spill"
+                    onclick="selSubject(this)"
+                  >
+                    API Access
+                  </button>
+                  <button
+                    type="button"
+                    class="spill"
+                    onclick="selSubject(this)"
+                  >
+                    Other
+                  </button>
+                </div>
+              </div>
+              <div class="field">
+                <label>Message</label>
+                <textarea
+                  id="cfMsg"
+                  placeholder="Tell us how we can help…"
+                ></textarea>
+              </div>
+              <button class="btn-send" onclick="sendContact()">
+                ✉️ Send Message
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        ⬡ LoanIQ — Machine Learning Project &nbsp;·&nbsp; Built with
+        Scikit-learn &amp; Python
+      </footer>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+      <div class="toast-dot"></div>
+      <span id="toastMsg">Message sent successfully!</span>
+    </div>
+    <script src="./static/script.js"></script>
+  </body>
+</html>
